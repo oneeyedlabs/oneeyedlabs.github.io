@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.oneeyedlabs.googoogo",
+      "sha256_cert_fingerprints": [
+        "89:7F:2A:FA:4F:65:E1:6A:30:A5:AC:D2:77:2B:8A:06:BD:2A:2C:55:25:BA:54:74:DD:B5:EC:A4:E5:EB:0E:B1"
+      ]
+    }
+  }
+]
