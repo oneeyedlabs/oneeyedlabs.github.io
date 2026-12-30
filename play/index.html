@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Play Goo Goo Go!</title>
+<meta name="description" content="Somebody dared you to go deeper. A baby, a runaway pram, and a neon tunnel.">
+<meta property="og:title" content="Goo Goo Go! Can you go deeper?">
+<meta property="og:description" content="A baby, a runaway pram, and a neon tunnel that never stops falling.">
+<meta property="og:image" content="https://oneeyedlabs.github.io/img/share.jpg">
+<meta property="og:url" content="https://oneeyedlabs.github.io/play/">
+<meta name="theme-color" content="#04090d">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<style>.go{font:inherit;display:inline-block;text-decoration:none;margin:28px 14px 0 0;padding:16px 28px;border-radius:22px;background:var(--bio);color:var(--abyss)}.go:hover{background:var(--pale);color:var(--abyss)}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="hero">
+	<picture>
+		<source media="(max-width:760px)" srcset="../img/hero-tall.jpg">
+		<img src="../img/hero.jpg" alt="A black pram racing down a twisting tunnel of neon colour">
+	</picture>
+	<div class="in">
+		<h1>GOO<br>GOO<br>GO!</h1>
+		<p class="tag">Somebody thinks you can't go deeper than them.</p>
+		<p class="soon" id="soon">Coming soon to Google Play</p>
+		<a class="go" id="go" hidden href="https://play.google.com/store/apps/details?id=com.oneeyedlabs.googoogo&amp;referrer=utm_source%3Dshare">Play it</a>
+	</div>
+</header>
+<script>
+// The day the game is public: set LIVE to true, and this page sends everyone on by itself.
+// Android with the game: this page never shows (the link opens the game). Inside Instagram and the like, which
+// keep links to themselves, the button asks Android once more: the game if it's there, the Play Store if not.
+var LIVE = false;
+var ID = "com.oneeyedlabs.googoogo", store = document.getElementById("go").href, android = /Android/i.test(navigator.userAgent);
+if (android) document.getElementById("go").href = "intent://oneeyedlabs.github.io/play#Intent;scheme=https;package=" + ID + ";S.browser_fallback_url=" + encodeURIComponent(LIVE ? store : "https://oneeyedlabs.github.io/") + ";end";
+if (LIVE) {
+	document.getElementById("soon").hidden = true;
+	document.getElementById("go").hidden = false;
+	if (android) location.replace("market://details?id=" + ID + "&referrer=utm_source%3Dshare");
+}
+</script>
+</body>
+</html>
